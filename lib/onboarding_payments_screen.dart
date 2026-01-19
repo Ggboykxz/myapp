@@ -4,7 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class OnboardingPaymentsScreen extends StatelessWidget {
-  const OnboardingPaymentsScreen({super.key});
+  final PageController controller;
+
+  const OnboardingPaymentsScreen({super.key, required this.controller});
 
   @override
   Widget build(BuildContext context) {
@@ -169,7 +171,12 @@ class OnboardingPaymentsScreen extends StatelessWidget {
                       foregroundColor: isDarkMode ? Colors.black : Colors.white,
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                     ),
-                    onPressed: () {},
+                    onPressed: () {
+                      controller.nextPage(
+                        duration: const Duration(milliseconds: 500),
+                        curve: Curves.easeInOut,
+                      );
+                    },
                     child: const Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [

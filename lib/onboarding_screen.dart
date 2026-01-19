@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'dart:ui';
 
 import 'onboarding_payments_screen.dart';
+import 'onboarding_trust_screen.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -22,7 +23,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         controller: _pageController,
         children: [
           _buildWelcomePage(),
-          const OnboardingPaymentsScreen(),
+          OnboardingPaymentsScreen(controller: _pageController),
+          const OnboardingTrustScreen(),
         ],
       ),
     );

@@ -1,6 +1,10 @@
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:myapp/forgot_password_screen.dart';
+import 'package:myapp/loading_screen.dart';
+import 'package:myapp/signup_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -137,7 +141,11 @@ class _LoginScreenState extends State<LoginScreen> {
                       Align(
                         alignment: Alignment.centerRight,
                         child: TextButton(
-                          onPressed: () {},
+                          onPressed: () {
+                            Navigator.of(context).push(
+                              MaterialPageRoute(builder: (context) => const ForgotPasswordScreen()),
+                            );
+                          },
                           child: Text(
                             'Mot de passe oublié ?',
                             style: GoogleFonts.workSans(
@@ -152,7 +160,11 @@ class _LoginScreenState extends State<LoginScreen> {
                       
                       // Login Button
                       ElevatedButton(
-                        onPressed: () {},
+                        onPressed: () {
+                          Navigator.of(context).push(
+                            MaterialPageRoute(builder: (context) => const LoadingScreen()),
+                          );
+                        },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: isDarkMode ? const Color(0xFF13EC5B) : Colors.grey.shade900,
                           foregroundColor: isDarkMode ? Colors.black : Colors.white,
@@ -211,12 +223,17 @@ class _LoginScreenState extends State<LoginScreen> {
                             ),
                             children: [
                               TextSpan(
-                                text: 'S'inscrire',
+                                text: 'S\'inscrire',
                                 style: GoogleFonts.workSans(
                                   color: isDarkMode ? const Color(0xFF13EC5B) : Colors.black,
                                   fontWeight: FontWeight.bold,
                                 ),
-                                // Add recognizer for navigation
+                                recognizer: TapGestureRecognizer()
+                                  ..onTap = () {
+                                    Navigator.of(context).push(
+                                      MaterialPageRoute(builder: (context) => const SignupScreen()),
+                                    );
+                                  },
                               ),
                             ],
                           ),
@@ -323,4 +340,3 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 }
-

@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:myapp/login_screen.dart';
 
 class OnboardingTrustScreen extends StatelessWidget {
   const OnboardingTrustScreen({super.key});
@@ -165,7 +166,7 @@ class OnboardingTrustScreen extends StatelessWidget {
                                     color: Colors.green.withOpacity(0.1),
                                     borderRadius: BorderRadius.circular(12),
                                   ),
-                                  child: const Icon(Icons.shield_lock, color: Colors.green),
+                                  child: const Icon(Icons.shield, color: Colors.green),
                                 ),
                                 const SizedBox(width: 8),
                                 Column(
@@ -218,8 +219,7 @@ class OnboardingTrustScreen extends StatelessWidget {
                   child: Column(
                     children: [
                       Text(
-                        'Communauté de
-confiance',
+                        'Communauté de confiance',
                         textAlign: TextAlign.center,
                         style: GoogleFonts.workSans(
                           fontSize: 32,
@@ -281,7 +281,11 @@ confiance',
                           foregroundColor: isDarkMode ? Colors.black : Colors.white,
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                         ),
-                        onPressed: () {},
+                        onPressed: () {
+                          Navigator.of(context).pushReplacement(
+                            MaterialPageRoute(builder: (context) => const LoginScreen()),
+                          );
+                        },
                         child: const Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
